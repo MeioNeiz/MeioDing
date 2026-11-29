@@ -1,0 +1,12 @@
+package-as: MeioDing
+
+move-folders:
+  MeioDing/addons/MeioDing: MeioDing
+
+ignore:
+  - docs
+  - README.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

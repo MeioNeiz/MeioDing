@@ -1,0 +1,14 @@
+{
+  "title": "Meio Ding",
+  "summary": "Shows how each level went and what to train, on one card at every level-up.",
+  "cfCategory": "Quests & Leveling",
+  "cfExtra": [],
+  "wagoCategories": ["Quests & Leveling"],
+  "gallery": [
+    {
+      "file": "card.png",
+      "title": "Level 34",
+      "description": "The card at a level-up: time for the level, where the XP came from, kills, deaths, gold and the spells to train with their cost"
+    }
+  ]
+}

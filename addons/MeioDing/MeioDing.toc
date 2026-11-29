@@ -1,0 +1,21 @@
+## Interface: 16001
+## Title: MeioDing
+## Notes: A card at each level-up: how long the level took, quests vs kills, deaths, gold and the spells to train now with their cost. /ding
+## Version: 1.0.0
+## Author: MeioNeiz
+## X-License: MIT
+## X-Website: https://github.com/MeioNeiz/MeioDing
+## Category: Meio
+## IconTexture: Interface\Icons\Spell_Holy_DivineSpirit
+## AddonCompartmentFunc: MeioDing_OnAddonCompartmentClick
+## OptionalDeps: MeioStats, MeioGuildRace, MeioAutoRank
+## SavedVariables: MeioDingDB
+## SavedVariablesPerCharacter: MeioDingCharDB
+
+Core.lua
+Track.lua
+SpellData.lua
+SpellList.lua
+Train.lua
+Card.lua
+Settings.lua
