@@ -1,6 +1,6 @@
 {
   "title": "Meio Ding",
-  "summary": "Shows how each level went and what to train, on one card at every level-up.",
+  "summary": "Shows what to train and its cost at every level-up, and how the level went.",
   "cfCategory": "Quests & Leveling",
   "cfExtra": [],
   "wagoCategories": ["Quests & Leveling"],
