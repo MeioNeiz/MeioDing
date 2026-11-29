@@ -2,7 +2,7 @@
 
 Just dinged? One card shows how the level went and which spells to buy at your trainer, with the cost.
 
-For WoW Forever.
+For WoW Forever. Does one job: a card at each level-up. Works on its own.
 
 ![The card after reaching level 34: 2h 10m for the level, 12m faster than the one before; 55% of XP from quests, 40% from kills; 47 kills, 11 quests, 1 death, +4g 12s; five spells to train for 6g 50s against the 18g 61s you have](docs/card.png)
 
@@ -17,7 +17,7 @@ A card at the top of the screen a few seconds after each level-up, once any figh
 - With [Meio Stats](https://addons.wago.io/addons/meiostats) it uses its level records; click the card for every level
 - With [Meio Auto Rank](https://www.curseforge.com/wow/addons/meio-autorank), the new ranks go on your action bars by themselves
 
-Settings: Esc > Options > AddOns > MeioDing, or `/ding settings`.
+Settings: Esc > Options > AddOns > MeioDing, or `/ding settings`. New extras start off.
 
 - `/ding` - show the last level-up card again
 - `/ding now` - this level so far, and what to train at the next
