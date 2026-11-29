@@ -5,6 +5,7 @@
 ## Author: MeioNeiz
 ## X-License: MIT
 ## X-Curse-Project-ID: 1840517
+## X-Wago-ID: j6jA9pNR
 ## X-Website: https://github.com/MeioNeiz/MeioDing
 ## Category: Meio
 ## IconTexture: Interface\Icons\Spell_Holy_DivineSpirit
