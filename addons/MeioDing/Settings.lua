@@ -28,6 +28,13 @@ local function Register()
   Toggle("guild", "Guild race place", "With MeioGuildRace: where you now stand"
     .. " in your guild and how far ahead or behind the next members are"
     .. " (/ding guild on||off).")
+  Toggle("stats", "Stat gains", "Health, mana, each stat and talent points the level gave"
+    .. " you, with your new health and mana (/ding stats on||off).")
+  if layout and CreateSettingsListSectionHeaderInitializer then
+    layout:AddInitializer(CreateSettingsListSectionHeaderInitializer("Keepsake"))
+  end
+  Toggle("shot", "Screenshot", "A game screenshot at each level-up, with the card when it is set to"
+    .. " show, saved in your Screenshots folder (/ding shot on||off).")
   if layout and CreateSettingsButtonInitializer then
     layout:AddInitializer(CreateSettingsButtonInitializer("Last level-up", "Show the card",
       function()

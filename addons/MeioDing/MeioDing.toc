@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: MeioDing
 ## Notes: A card at each level-up: how long the level took, quests vs kills, deaths, gold and the spells to train now with their cost. /ding
-## Version: 1.0.0
+## Version: 1.1.0
 ## Author: MeioNeiz
 ## X-License: MIT
 ## X-Curse-Project-ID: 1840517

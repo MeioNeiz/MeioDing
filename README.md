@@ -14,6 +14,8 @@ A card at the top of the screen a few seconds after each level-up, once any figh
 - Where the XP came from (quests, kills, exploring), with kills, quests, deaths and gold for the level
 - The spells to train now, each with its cost, and the total against your gold (remembered from your last class trainer visit)
 - Share puts "Level 34! Level 33 took 2h 10m..." in your chat box, for you to send
+- Stat gains (starts off): the health, mana, stats and talent points the level gave you
+- Screenshot (starts off): one at each level-up, with the card when it shows
 - With [Meio Stats](https://addons.wago.io/addons/meiostats) it uses its level records; click the card for every level
 - With [Meio Auto Rank](https://www.curseforge.com/wow/addons/meio-autorank), the new ranks go on your action bars by themselves
 
@@ -24,6 +26,8 @@ Settings: Esc > Options > AddOns > MeioDing, or `/ding settings`. New extras sta
 - `/ding share` - put the last level-up in your chat box to send
 - `/ding auto on|off` - the card at each level-up
 - `/ding train on|off` - spells to train and their cost on the card
+- `/ding stats on|off` - stat gains on the card
+- `/ding shot on|off` - a screenshot at each level-up
 - `/ding reset` - put the card back at the top of the screen
 
 ## Install

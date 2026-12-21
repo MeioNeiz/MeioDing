@@ -189,6 +189,8 @@ function T.Summary(level, soFar)
   else
     s.played = s.played or (own and own.played) or (ms and ms.played)
   end
+  local nextOwn = not soFar and char.levels[level + 1]
+  s.gains = nextOwn and nextOwn.gains or nil
   local prevMs, prevOwn = MeioStatsRec(level - 1), char.levels[level - 1]
   s.prevPlayed = (prevMs and prevMs.played) or (prevOwn and prevOwn.played)
   return s
@@ -217,7 +219,20 @@ D.On("PLAYER_XP_UPDATE", function(unit)
   if unit == nil or unit == "player" then Measure() end
 end)
 
-D.On("PLAYER_LEVEL_UP", function(newLevel)
+-- the game's own numbers for what this level gave; health and mana new totals are read when
+-- the card shows (the max values move a moment after the event)
+local GAINS = { "health", "power", "talents", "pvp", "str", "agi", "sta", "int", "spi" }
+
+local function Gains(...)
+  local g = {}
+  for i, key in ipairs(GAINS) do
+    local v = select(i, ...)
+    if D.Usable(v) and type(v) == "number" and v ~= 0 and key ~= "pvp" then g[key] = v end
+  end
+  return next(g) and g or nil
+end
+
+D.On("PLAYER_LEVEL_UP", function(newLevel, ...)
   if not D.Usable(newLevel) then return end
   local old = T.Rec(newLevel - 1)
   local now = T.PlayedNow()
@@ -226,6 +241,7 @@ D.On("PLAYER_LEVEL_UP", function(newLevel)
   -- XP already measured into the new level (event order varies) is kept
   local rec = T.Rec(newLevel, true)
   rec.partial, rec.startPlayed = nil, now
+  rec.gains = Gains(...)
   Measure()
   -- the client's level time is exact; ours is off by the time since the last request
   C_Timer.After(2, Ask)

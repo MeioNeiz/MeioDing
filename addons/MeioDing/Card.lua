@@ -144,6 +144,9 @@ local function Create()
     frame.tiles[i] = { value = value, label = label }
   end
 
+  frame.gains = Font(frame, "GameFontHighlightSmall")
+  frame.gains:SetWidth(W - 2 * PAD)
+
   frame.line = frame:CreateTexture(nil, "ARTWORK")
   frame.line:SetColorTexture(1, 0.82, 0, 0.25)
   frame.line:SetSize(W - 2 * PAD, 1)
@@ -272,6 +275,41 @@ local function TrainRows(level, soFar)
   return out
 end
 
+-- "Health +52 (1,240)  Mana +38 (980)  Stamina +2  Intellect +3  Spirit +3  1 talent point"
+local LABEL = "|cffffd100"
+local STATS = { { "str", 1, "Strength" }, { "agi", 2, "Agility" }, { "sta", 3, "Stamina" },
+  { "int", 4, "Intellect" }, { "spi", 5, "Spirit" } }
+
+local function Max(fn, ...)
+  local ok, v = pcall(fn, "player", ...)
+  return ok and D.Usable(v) and type(v) == "number" and v > 0 and v or nil
+end
+
+function C.GainsText(s)
+  local g = s.gains
+  if not g then return nil end
+  -- new totals only while this is still your level (an old card from /ding would mislead)
+  local current = UnitLevel("player") == s.level + 1
+  local parts = {}
+  local function Add(label, n, total)
+    parts[#parts + 1] = LABEL .. label .. "|r +" .. BreakUpLargeNumbers(n)
+      .. (total and (MUTED .. " (" .. BreakUpLargeNumbers(total) .. ")|r") or "")
+  end
+  if g.health then Add(HEALTH or "Health", g.health, current and Max(UnitHealthMax)) end
+  -- the event counts mana whatever form you are in
+  if g.power then
+    Add(MANA or "Mana", g.power, current and Max(UnitPowerMax, Enum.PowerType.Mana))
+  end
+  for _, st in ipairs(STATS) do
+    if g[st[1]] then Add(_G["SPELL_STAT" .. st[2] .. "_NAME"] or st[3], g[st[1]]) end
+  end
+  if g.talents and g.talents > 0 then
+    parts[#parts + 1] = GOOD .. g.talents .. (g.talents == 1 and " talent point" or " talent points")
+      .. "|r"
+  end
+  return #parts > 0 and table.concat(parts, "   ") or nil
+end
+
 local function GuildLine()
   local G = D.Loaded("MeioGuildRace") and MeioGuildRace
   if not (G and G.UI and G.UI.Summary and G.Board) then return nil end
@@ -321,6 +359,14 @@ local function Render(s, soFar)
     t.label:SetText(tiles[i][2])
   end
   y = y - 4 - 34
+
+  local gains = D.Option("stats") and not soFar and C.GainsText(s)
+  frame.gains:SetShown(gains and true or false)
+  if gains then
+    frame.gains:SetPoint("TOPLEFT", PAD, y - 4)
+    frame.gains:SetText(gains)
+    y = y - 4 - frame.gains:GetStringHeight() - 2
+  end
 
   for _, r in ipairs(frame.rows) do r:SetShown(false) end
   local train = D.Option("train") and TrainRows(level, soFar)
@@ -441,6 +487,13 @@ function C.Share(s, soFar)
 end
 
 ------------------------------------------------------------------------------ showing
+-- Blizzard prints its own "Screen captured" line
+local function TakeShot()
+  if not D.Option("shot") then return end
+  local ok, err = pcall(Screenshot)
+  if not ok then geterrorhandler()(err) end
+end
+
 local function Show(s, soFar, auto)
   Render(s, soFar)
   frame.data = { s = s, soFar = soFar }
@@ -448,6 +501,12 @@ local function Show(s, soFar, auto)
   frame:Show()
   frame:Raise()
   timeLeft = auto and SHOW_SECS or nil
+  -- a moment for the card to draw before the picture
+  if auto then
+    C_Timer.After(0.5, function()
+      if frame:IsShown() and frame.data.s == s then TakeShot() end
+    end)
+  end
 end
 
 function C.Frame() return frame end
@@ -459,8 +518,10 @@ function C.OnDing(newLevel)
     s = D.Track.Summary(newLevel - 1) or s
     if not s then return end
     D.char.last = s
-    if not D.Option("auto") then return end
+    if not D.Option("auto") then return TakeShot() end
     if InCombatLockdown() or UnitAffectingCombat("player") then
+      -- a second level in the same fight: the first gets its picture without a card
+      if waiting then TakeShot() end
       waiting = s
     else
       Show(s, false, true)

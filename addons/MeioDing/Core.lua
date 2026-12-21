@@ -73,6 +73,8 @@ D.OPTIONS = {
   auto = { label = "card at level-up", default = true },
   train = { label = "spells to train on the card", default = true },
   guild = { label = "guild race place", default = true },
+  stats = { label = "stat gains on the card", default = false },
+  shot = { label = "screenshot at each level-up", default = false },
 }
 
 function D.Option(key)
@@ -108,6 +110,12 @@ local HELP = {
   end },
   { "/ding guild on||off", function()
     return "your place in the guild race, with MeioGuildRace" .. Now("guild")
+  end },
+  { "/ding stats on||off", function()
+    return "health, mana and stats gained, on the card" .. Now("stats")
+  end },
+  { "/ding shot on||off", function()
+    return "a screenshot at each level-up, with the card when it shows" .. Now("shot")
   end },
   { "/ding reset", "put the card back at the top of the screen" },
 }
@@ -149,6 +157,8 @@ local commands = {
   auto = function(rest) return OptionCmd("auto", rest:lower(), "auto " .. rest) end,
   train = function(rest) return OptionCmd("train", rest:lower(), "train " .. rest) end,
   guild = function(rest) return OptionCmd("guild", rest:lower(), "guild " .. rest) end,
+  stats = function(rest) return OptionCmd("stats", rest:lower(), "stats " .. rest) end,
+  shot = function(rest) return OptionCmd("shot", rest:lower(), "shot " .. rest) end,
   reset = function() D.ResetPosition() end,
   settings = function() D.OpenSettings() end,
   options = function() D.OpenSettings() end,
