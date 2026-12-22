@@ -9,6 +9,11 @@
       "file": "card.png",
       "title": "Level 34",
       "description": "The card at a level-up: time for the level, where the XP came from, kills, deaths, gold and the spells to train with their cost"
+    },
+    {
+      "file": "gains.png",
+      "title": "Stat gains",
+      "description": "The card with the health, mana, stats and talent point the level gave you. Off by default: turn it on with /ding stats on"
     }
   ]
 }
